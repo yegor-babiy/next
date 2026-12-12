@@ -10,7 +10,8 @@
     "lint:fix": "eslint --fix",
     "type": "tsc --noEmit",
     "postinstall": "prisma generate",
-    "prisma-seed": "prisma db seed"
+    "prisma-seed": "prisma db seed",
+    "email": "email dev --dir emails"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.0.2",
@@ -32,6 +33,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
+    "inngest": "^4.20.0",
     "lucide-react": "^0.563.0",
     "next": "16.1.4",
     "next-themes": "^0.4.6",
@@ -39,8 +41,10 @@
     "react": "19.2.3",
     "react-day-picker": "^9.14.0",
     "react-dom": "19.2.3",
+    "react-email": "6.9.5",
     "react-error-boundary": "^6.1.1",
     "react-intersection-observer": "^11.0.1",
+    "resend": "^6.28.1",
     "sonner": "^2.0.7",
     "tailwind-merge": "^3.4.0",
     "tailwindcss-animate": "^1.0.7",
@@ -48,6 +52,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@react-email/ui": "6.9.5",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/big.js": "^6.2.2",
     "@types/node": "^20",

@@ -12,11 +12,13 @@ const prisma = new PrismaClient({ adapter });
 const users = [
   {
     username: "admin",
-    email: "admin@admin.com"
+    email: "admin@admin.com",
+    emailVerified: true
   },
   {
     username: "user",
-    email: "user@user.com"
+    email: "user@user.com",
+    emailVerified: true
   }
 ];
 

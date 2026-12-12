@@ -12,6 +12,9 @@ export const ticketEditPath = (ticketId: string): Route =>
 
 export const signUpPath = (): Route => "/sign-up" as Route;
 
+export const emailVerificationPath = (): Route =>
+  "/email-verification" as Route;
+
 export const signInPath = (): Route => "/sign-in" as Route;
 
 export const signOutPath = (): Route => "/sign-out" as Route;
