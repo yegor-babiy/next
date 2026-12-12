@@ -1,0 +1,39 @@
+import { eventType, staticSchema } from "inngest";
+import { inngest } from "@/lib/inngest";
+import { prisma } from "@/lib/prisma";
+import { sendEmailVerification } from "../emails/send-email-verification";
+import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
+
+type emailVerificationPayload = { userId: string };
+
+export const appEmailVerification = eventType("app/auth.sign-up", {
+  schema: staticSchema<emailVerificationPayload>()
+});
+
+export const emailVerificationFunction = inngest.createFunction(
+  { id: "send-email-verification", triggers: [appEmailVerification] },
+  async ({ event }) => {
+    const { userId } = event.data;
+
+    const user = await prisma.user.findUniqueOrThrow({
+      where: { id: userId }
+    });
+
+    const verificationCode = await generateEmailVerificationCode(
+      user.id,
+      user.email
+    );
+
+    const result = await sendEmailVerification(
+      user.username,
+      user.email,
+      verificationCode
+    );
+
+    if (result.error) {
+      throw new Error(`${result.error.name}: ${result.error.message}`);
+    }
+
+    return { event, body: result };
+  }
+);
