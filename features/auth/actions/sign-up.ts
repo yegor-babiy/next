@@ -12,6 +12,8 @@ import { createSession } from "@/lib/lucia";
 import { prisma } from "@/lib/prisma";
 import { ticketsPath } from "@/paths";
 import { generateRandomSessionToken } from "@/utils/crypto";
+import { sendEmailVerification } from "../emails/send-email-verification";
+import { generateEmailVerificationCode } from "../utils/generate-email-verification-code";
 import { hashPassword } from "../utils/hash-and-verify";
 import { setSessionCookie } from "../utils/session-cookie";
 
@@ -51,6 +53,12 @@ export const signUp = async (_actionState: ActionState, formData: FormData) => {
         passwordHash
       }
     });
+
+    const verificationCode = await generateEmailVerificationCode(
+      user.id,
+      email
+    );
+    await sendEmailVerification(username, email, verificationCode);
 
     const sessionToken = generateRandomSessionToken();
     const session = await createSession(user.id, sessionToken);

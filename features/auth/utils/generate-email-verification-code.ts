@@ -20,4 +20,6 @@ export const generateEmailVerificationCode = async (
       expiresAt: new Date(Date.now() + EMAIL_VERIFICATION_TOKEN_LIFETIME_MS)
     }
   });
+
+  return code;
 };

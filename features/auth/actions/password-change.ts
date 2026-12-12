@@ -6,8 +6,9 @@ import {
   fromErrorToActionState,
   toActionState
 } from "@/components/form/utils/to-action-state";
+import { inngest } from "@/lib/inngest";
+import { appPasswordReset } from "../events/event-password-reset";
 import { getAuthOrRedirect } from "../queries/get-auth-or-redirect";
-import { generatePasswordResetLink } from "../utils/generate-password-reset-link";
 import { verifyPasswordHash } from "../utils/hash-and-verify";
 
 const passwordChangeSchema = z.object({
@@ -34,9 +35,7 @@ export const passwordChange = async (
       return toActionState("ERROR", "Incorrect password", formData);
     }
 
-    const passwordResetLink = await generatePasswordResetLink(auth.user.id);
-    // send email with reset password link
-    console.log(passwordResetLink);
+    await inngest.send(appPasswordReset.create({ userId: auth.user.id }));
   } catch (error) {
     return fromErrorToActionState(error, formData);
   }
