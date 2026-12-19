@@ -27,3 +27,7 @@ export const passwordResetPath = (token: string): Route =>
 export const accountProfilePath = (): Route => "/account/profile" as Route;
 
 export const accountPasswordPath = (): Route => "/account/password" as Route;
+
+export const organizationPath = (): Route => "/organization" as Route;
+
+export const onboardingPath = (): Route => "/onboarding" as Route;

@@ -23,6 +23,27 @@ model Ticket {
   @@index([userId])
 }
 
+model Organization {
+  id          String       @id @default(cuid())
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  name        String
+  memberships Membership[]
+}
+
+model Membership {
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  joinedAt DateTime @default(now())
+
+  @@id([organizationId, userId])
+  @@index([organizationId])
+  @@index([userId])
+}
+
 model User {
   id                      String                   @id @default(cuid())
   username                String                   @unique
@@ -34,6 +55,7 @@ model User {
   comments                Comment[]
   passwordResetTokens     PasswordResetToken[]
   emailVerificationTokens EmailVerificationToken[]
+  memberships             Membership[]
 }
 
 model EmailVerificationToken {

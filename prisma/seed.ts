@@ -60,6 +60,14 @@ const seed = async () => {
     await prisma.comment.deleteMany();
     await prisma.user.deleteMany();
     await prisma.ticket.deleteMany();
+    await prisma.membership.deleteMany();
+    await prisma.organization.deleteMany();
+
+    const dbOrganization = await prisma.organization.create({
+      data: {
+        name: "Test Organization"
+      }
+    });
 
     const passwordHash = await hash("geheimnis");
     const dbUsers = await prisma.user.createManyAndReturn({
@@ -68,6 +76,14 @@ const seed = async () => {
         passwordHash
       }))
     });
+
+    await prisma.membership.create({
+      data: {
+        organizationId: dbOrganization.id,
+        userId: dbUsers[0].id
+      }
+    });
+
     const dbTickets = await prisma.ticket.createManyAndReturn({
       data: tickets.map(tickets => ({
         ...tickets,
