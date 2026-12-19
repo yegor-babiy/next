@@ -31,3 +31,6 @@ export const accountPasswordPath = (): Route => "/account/password" as Route;
 export const organizationPath = (): Route => "/organization" as Route;
 
 export const onboardingPath = (): Route => "/onboarding" as Route;
+
+export const organizationCreatePath = (): Route =>
+  "/organization/create" as Route;
