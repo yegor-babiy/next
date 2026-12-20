@@ -2,8 +2,7 @@ import { format } from "date-fns";
 import {
   LucideArrowLeftRight,
   LucideArrowUpRightFromSquare,
-  LucidePen,
-  LucideTrash
+  LucidePen
 } from "lucide-react";
 import { SubmitButton } from "@/components/form/submit-button";
 import { Button } from "@/components/ui/button";
@@ -16,9 +15,16 @@ import {
   TableRow
 } from "@/components/ui/table";
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
+import { OrganizationDeleteButton } from "./organization-delete-button";
 import { OrganizationSwitchButton } from "./organization-switch-button";
 
-export const OrganizationList = async () => {
+type OrganizationListProps = {
+  limitedAccess?: boolean;
+};
+
+export const OrganizationList = async ({
+  limitedAccess
+}: OrganizationListProps) => {
   const organizations = await getOrganizationsByUser();
 
   const hasActive = organizations.some(
@@ -69,17 +75,15 @@ export const OrganizationList = async () => {
           );
 
           const deleteButton = (
-            <Button variant="destructive" size="icon">
-              <LucideTrash className="w-4 h-4" />
-            </Button>
+            <OrganizationDeleteButton organizationId={organization.id} />
           );
 
           const buttons = (
             <>
               {switchButton}
-              {detailButton}
-              {editButton}
-              {deleteButton}
+              {limitedAccess ? null : detailButton}
+              {limitedAccess ? null : editButton}
+              {limitedAccess ? null : deleteButton}
             </>
           );
 
