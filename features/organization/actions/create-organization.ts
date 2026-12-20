@@ -33,7 +33,8 @@ export const createOrganization = async (
         ...data,
         memberships: {
           create: {
-            userId: user.id
+            userId: user.id,
+            isActive: false
           }
         }
       }

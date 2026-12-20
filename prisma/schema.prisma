@@ -38,8 +38,9 @@ model Membership {
   user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   joinedAt DateTime @default(now())
+  isActive Boolean
 
-  @@id([organizationId, userId])
+  @@id(name: "membershipId", [organizationId, userId])
   @@index([organizationId])
   @@index([userId])
 }

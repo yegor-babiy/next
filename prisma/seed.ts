@@ -80,7 +80,8 @@ const seed = async () => {
     await prisma.membership.create({
       data: {
         organizationId: dbOrganization.id,
-        userId: dbUsers[0].id
+        userId: dbUsers[0].id,
+        isActive: true
       }
     });
 
