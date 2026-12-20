@@ -26,7 +26,8 @@ export const emailVerification = async (
 ) => {
   const { user } = await getAuthOrRedirect({
     checkEmailVerified: false,
-    checkOrganization: false
+    checkOrganization: false,
+    checkActiveOrganization: false
   });
   try {
     const { code } = emailVerificationSchema.parse(

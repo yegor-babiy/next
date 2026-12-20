@@ -11,7 +11,9 @@ import { organizationPath } from "@/paths";
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
 
 export const switchOrganization = async (organizationId: string) => {
-  const { user } = await getAuthOrRedirect();
+  const { user } = await getAuthOrRedirect({
+    checkActiveOrganization: false
+  });
 
   try {
     const organizations = await getOrganizationsByUser();
@@ -24,29 +26,30 @@ export const switchOrganization = async (organizationId: string) => {
       return toActionState("ERROR", "Not a member of this organization");
     }
 
-    await prisma.membership.updateMany({
-      where: {
-        userId: user.id,
-        organizationId: {
-          not: organizationId
+    await prisma.$transaction([
+      prisma.membership.updateMany({
+        where: {
+          userId: user.id,
+          organizationId: {
+            not: organizationId
+          }
+        },
+        data: {
+          isActive: false
         }
-      },
-      data: {
-        isActive: false
-      }
-    });
-
-    await prisma.membership.update({
-      where: {
-        membershipId: {
-          organizationId,
-          userId: user.id
+      }),
+      prisma.membership.update({
+        where: {
+          membershipId: {
+            organizationId,
+            userId: user.id
+          }
+        },
+        data: {
+          isActive: true
         }
-      },
-      data: {
-        isActive: true
-      }
-    });
+      })
+    ]);
   } catch (error) {
     return fromErrorToActionState(error);
   }
