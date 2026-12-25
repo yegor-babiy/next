@@ -47,8 +47,6 @@ export const OrganizationDeleteButton = ({
     };
   }, [status]);
 
-  console.log("status", status);
-
   return (
     <>
       {deleteDialog}

@@ -4,6 +4,7 @@ import {
   LucideArrowUpRightFromSquare,
   LucidePen
 } from "lucide-react";
+import Link from "next/link";
 import { SubmitButton } from "@/components/form/submit-button";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,6 +15,8 @@ import {
   TableHeader,
   TableRow
 } from "@/components/ui/table";
+import { MembershipDeleteButton } from "@/features/membership/components/membership-delete-button";
+import { membershipsPath } from "@/paths";
 import { getOrganizationsByUser } from "../queries/get-organizations-by-user";
 import { OrganizationDeleteButton } from "./organization-delete-button";
 import { OrganizationSwitchButton } from "./organization-switch-button";
@@ -64,7 +67,9 @@ export const OrganizationList = async ({
 
           const detailButton = (
             <Button variant="outline" size="icon">
-              <LucideArrowUpRightFromSquare className="w-4 h-4" />
+              <Link href={membershipsPath(organization.id)}>
+                <LucideArrowUpRightFromSquare className="w-4 h-4" />
+              </Link>
             </Button>
           );
 
@@ -72,6 +77,13 @@ export const OrganizationList = async ({
             <Button variant="outline" size="icon">
               <LucidePen className="w-4 h-4" />
             </Button>
+          );
+
+          const leaveButton = (
+            <MembershipDeleteButton
+              organizationId={organization.id}
+              userId={organization.membershipByUser.userId}
+            />
           );
 
           const deleteButton = (
@@ -83,6 +95,7 @@ export const OrganizationList = async ({
               {switchButton}
               {limitedAccess ? null : detailButton}
               {limitedAccess ? null : editButton}
+              {limitedAccess ? null : leaveButton}
               {limitedAccess ? null : deleteButton}
             </>
           );

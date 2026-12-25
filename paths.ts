@@ -35,5 +35,8 @@ export const onboardingPath = (): Route => "/onboarding" as Route;
 export const organizationCreatePath = (): Route =>
   "/organization/create" as Route;
 
+export const membershipsPath = (organizationId: string) =>
+  `/organization/${organizationId}/memberships` as Route;
+
 export const selectActiveOrganizationPath = (): Route =>
   "/onboarding/select-active-organization" as Route;
