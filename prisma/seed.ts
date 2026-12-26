@@ -77,12 +77,21 @@ const seed = async () => {
       }))
     });
 
-    await prisma.membership.create({
-      data: {
-        organizationId: dbOrganization.id,
-        userId: dbUsers[0].id,
-        isActive: true
-      }
+    await prisma.membership.createMany({
+      data: [
+        {
+          organizationId: dbOrganization.id,
+          userId: dbUsers[0].id,
+          isActive: true,
+          membershipRole: "ADMIN"
+        },
+        {
+          userId: dbUsers[1].id,
+          organizationId: dbOrganization.id,
+          isActive: false,
+          membershipRole: "MEMBER"
+        }
+      ]
     });
 
     const dbTickets = await prisma.ticket.createManyAndReturn({
