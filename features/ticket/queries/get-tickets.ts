@@ -10,6 +10,8 @@ export const getTickets = async (
 ) => {
   const activeOrganization = await getActiveOrganization();
 
+  console.log("search params ==>", searchParams);
+
   const isValidSize =
     searchParams && TICKET_PAGE_SIZE.includes(searchParams.size);
 
@@ -27,6 +29,10 @@ export const getTickets = async (
         mode: "insensitive" as const
       }
     }),
+    ...(searchParams.switch &&
+      activeOrganization && {
+        organizationId: activeOrganization.id
+      }),
     ...(byOrganization && activeOrganization
       ? {
           organizationId: activeOrganization.id
