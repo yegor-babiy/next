@@ -1,11 +1,15 @@
+import { getActiveOrganization } from "@/features/organization/queries/get-active-organization";
 import { prisma } from "@/lib/prisma";
 import { TICKET_PAGE_SIZE } from "../constants";
 import { ParsedSearchParams } from "../search-params";
 
 export const getTickets = async (
   userId: string | undefined,
+  byOrganization: boolean,
   searchParams: ParsedSearchParams
 ) => {
+  const activeOrganization = await getActiveOrganization();
+
   const isValidSize =
     searchParams && TICKET_PAGE_SIZE.includes(searchParams.size);
 
@@ -22,7 +26,12 @@ export const getTickets = async (
         contains: searchParams.search,
         mode: "insensitive" as const
       }
-    })
+    }),
+    ...(byOrganization && activeOrganization
+      ? {
+          organizationId: activeOrganization.id
+        }
+      : {})
   };
 
   const skip = searchParams.page * searchParams.size;

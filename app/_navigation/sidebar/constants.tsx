@@ -1,5 +1,6 @@
 import {
   LucideBook,
+  LucideBookCopy,
   LucideCircleUser,
   LucideLibrary,
   LucideUsers
@@ -8,6 +9,7 @@ import {
   accountProfilePath,
   homePath,
   organizationPath,
+  ticketsByOrganizationPath,
   ticketsPath
 } from "@/paths";
 import { NavItem } from "./types";
@@ -18,6 +20,12 @@ export const navItems: NavItem[] = [
     icon: <LucideLibrary />,
     href: homePath(),
     matches: (currentPath: string) => homePath() === currentPath
+  },
+  {
+    title: "Our Tickets",
+    icon: <LucideBookCopy />,
+    href: ticketsByOrganizationPath(),
+    matches: (currentPath: string) => ticketsByOrganizationPath() == currentPath
   },
   {
     title: "My Tickets",

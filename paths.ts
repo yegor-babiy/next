@@ -10,6 +10,8 @@ export const ticketPath = (ticketId: string): Route =>
 export const ticketEditPath = (ticketId: string): Route =>
   `/tickets/${ticketId}/edit` as Route;
 
+export const ticketsByOrganizationPath = () => "/tickets/organization" as Route;
+
 export const signUpPath = (): Route => "/sign-up" as Route;
 
 export const emailVerificationPath = (): Route =>

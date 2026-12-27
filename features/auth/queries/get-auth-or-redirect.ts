@@ -30,20 +30,24 @@ export const getAuthOrRedirect = async (options?: GetAuthOrRedirectOptions) => {
     redirect(emailVerificationPath());
   }
 
+  let activeOrganization;
+
   if (checkOrganization || checkActiveOrganization) {
     const organizations = await getOrganizationsByUser();
     if (checkOrganization && !organizations.length) {
       redirect(onboardingPath());
     }
 
-    const hasActive = organizations.some(
+    activeOrganization = organizations.find(
       organization => organization.membershipByUser.isActive
     );
+
+    const hasActive = !!activeOrganization;
 
     if (checkActiveOrganization && !hasActive) {
       redirect(selectActiveOrganizationPath());
     }
   }
 
-  return auth;
+  return { ...auth, activeOrganization };
 };

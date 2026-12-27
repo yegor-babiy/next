@@ -9,11 +9,17 @@ import { TicketSortSelect } from "./ticket-sort-select";
 type TicketListProps = {
   userId?: string;
   searchParams: ParsedSearchParams;
+  byOrganization?: boolean;
 };
 
-export const TicketList = async ({ userId, searchParams }: TicketListProps) => {
+export const TicketList = async ({
+  userId,
+  searchParams,
+  byOrganization = false
+}: TicketListProps) => {
   const { list: tickets, metadata: ticketMetadata } = await getTickets(
     userId,
+    byOrganization,
     searchParams
   );
   return (
