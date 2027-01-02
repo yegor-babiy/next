@@ -11,13 +11,14 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
-import { Ticket, TicketStatus } from "@/lib/generated/prisma/client";
+import { TicketStatus } from "@/lib/generated/prisma/client";
 import { deleteTicket } from "../actions/delete-ticket";
 import { updateTicketStatus } from "../actions/update-ticket-status";
 import { TICKET_STATUS_LABELS } from "../constants";
+import { TicketWithMetadata } from "../types";
 
 type TicketMoreMenuProps = {
-  ticket: Ticket;
+  ticket: TicketWithMetadata;
   trigger: React.ReactElement;
 };
 
@@ -32,7 +33,7 @@ export const TicketMoreMenu = ({ ticket, trigger }: TicketMoreMenuProps) => {
   const [deleteButton, deleteDialog] = useConfirmDialog({
     action: deleteTicket.bind(null, ticket.id),
     trigger: (
-      <DropdownMenuItem>
+      <DropdownMenuItem disabled={!ticket.permission.canDeleteTicket}>
         <LucideTrash className="w-4 h-4 mr-2" />
         <span>Delete</span>
       </DropdownMenuItem>

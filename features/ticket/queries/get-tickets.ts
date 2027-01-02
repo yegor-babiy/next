@@ -1,4 +1,7 @@
+import { getAuth } from "@/features/auth/queries/get-auth";
+import { isOwner } from "@/features/auth/utils/is-owner";
 import { getActiveOrganization } from "@/features/organization/queries/get-active-organization";
+import { getOrganizationsByUser } from "@/features/organization/queries/get-organizations-by-user";
 import { prisma } from "@/lib/prisma";
 import { TICKET_PAGE_SIZE } from "../constants";
 import { ParsedSearchParams } from "../search-params";
@@ -8,9 +11,8 @@ export const getTickets = async (
   byOrganization: boolean,
   searchParams: ParsedSearchParams
 ) => {
+  const { user } = await getAuth();
   const activeOrganization = await getActiveOrganization();
-
-  console.log("search params ==>", searchParams);
 
   const isValidSize =
     searchParams && TICKET_PAGE_SIZE.includes(searchParams.size);
@@ -62,8 +64,23 @@ export const getTickets = async (
     prisma.ticket.count({ where })
   ]);
 
+  const organizationByUser = await getOrganizationsByUser();
+
   return {
-    list: tickets,
+    list: tickets.map(ticket => {
+      const organization = organizationByUser.find(
+        organization => organization.id === ticket.organizationId
+      );
+
+      return {
+        ...ticket,
+        permission: {
+          canDeleteTicket:
+            isOwner(user, ticket) &&
+            !!organization?.membershipByUser?.canDeleteTicket
+        }
+      };
+    }),
     metadata: {
       count,
       hasNextPage: count > skip + take

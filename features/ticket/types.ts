@@ -6,4 +6,8 @@ export type TicketWithMetadata = Prisma.TicketGetPayload<{
       select: { username: true };
     };
   };
-}>;
+}> & {
+  permission: {
+    canDeleteTicket: boolean;
+  };
+};
